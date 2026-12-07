@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Beli — Desarrollador de IA, automatización e IoT</title>
+  <meta name="description" content="Agentes RAG multicanal, procesamiento de documentos, gemelos digitales IoT y visión por computadora. Sistemas de IA listos para producción.">
+  <meta name="theme-color" content="#0a0a0f">
+  <meta name="color-scheme" content="dark">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:title" content="Beli — Desarrollador de IA, automatización e IoT">
+  <meta property="og:description" content="Construyo sistemas de IA que trabajan por ti: agentes RAG, documentos, gemelos digitales y visión 3D.">
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div class="bg-aurora" aria-hidden="true"></div>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+  <div class="progress" aria-hidden="true"><span class="progress__bar" id="progress-bar"></span></div>
+
+  <header class="nav" id="nav">
+    <div class="container nav__inner">
+      <a class="nav__logo" href="#inicio" aria-label="Beli, inicio">beli<span>.dev</span></a>
+
+      <nav class="nav__menu" id="menu" aria-label="Navegación principal">
+        <a href="#sobre-mi">Sobre mí</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#proyectos">Proyectos</a>
+        <a href="#proceso">Proceso</a>
+        <a class="btn btn--primary btn--sm nav__cta" href="#contacto">Cotizar proyecto</a>
+      </nav>
+
+      <button class="nav__toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú">
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="inicio">
+      <div class="hero__bg" aria-hidden="true">
+        <div class="hero__canvas" id="hero-canvas"></div>
+        <div class="hero__glow"></div>
+      </div>
+
+      <div class="container hero__inner">
+        <p class="hero__eyebrow"><span class="dot"></span> Disponible para nuevos proyectos</p>
+        <h1 class="hero__title">Construyo <span class="gradient-text">sistemas de IA</span> que trabajan por ti.</h1>
+        <p class="hero__lead">
+          Agentes RAG multicanal, procesamiento de documentos, gemelos digitales IoT y visión
+          por computadora. Diseño, desarrollo y despliego soluciones que automatizan operaciones
+          reales y generan resultados medibles.
+        </p>
+
+        <div class="hero__cta">
+          <a class="btn btn--primary" href="#contacto">Cotiza tu proyecto</a>
+          <a class="btn btn--ghost" href="#proyectos">Ver proyectos</a>
+        </div>
+
+        <ul class="hero__stats">
+          <li class="hero__stat">
+            <strong><span data-count="20" data-suffix="+">20</span></strong>
+            <span>Proyectos entregados</span>
+          </li>
+          <li class="hero__stat">
+            <strong><span data-count="5" data-suffix="">5</span></strong>
+            <span>Industrias atendidas</span>
+          </li>
+          <li class="hero__stat">
+            <strong><span data-count="24" data-suffix="/7">24/7</span></strong>
+            <span>Sistemas en producción</span>
+          </li>
+        </ul>
+      </div>
+
+      <a class="hero__scroll" href="#sobre-mi" aria-label="Bajar a la siguiente sección">
+        <span></span>
+      </a>
+    </section>
+
+    <section class="section" id="sobre-mi">
+      <div class="container">
+        <div class="about__grid">
+          <div class="about__text">
+            <p class="eyebrow" data-reveal>Sobre mí</p>
+            <h2 data-reveal>Ingeniería aplicada, no demos.</h2>
+            <p data-reveal>
+              Soy desarrollador especializado en inteligencia artificial y sistemas conectados.
+              Trabajo con empresas que necesitan convertir procesos manuales en flujos automáticos:
+              desde un agente que atiende clientes en varios canales hasta un gemelo digital que
+              muestra una planta en tiempo real.
+            </p>
+            <p data-reveal>
+              Mi enfoque es pragmático: entender el problema, medir el impacto y entregar
+              software mantenible que tu equipo pueda operar sin depender de mí.
+            </p>
+            <a class="link-arrow" href="#contacto" data-reveal>Hablemos de tu caso <span aria-hidden="true">→</span></a>
+          </div>
+
+          <aside class="about__card glass" data-reveal>
+            <h3>Cómo trabajo</h3>
+            <ul class="checklist">
+              <li>IA aplicada a problemas concretos, sin humo.</li>
+              <li>Del prototipo a producción con métricas.</li>
+              <li>Código documentado y fácil de mantener.</li>
+              <li>Comunicación directa, sin intermediarios.</li>
+              <li>Entregas semanales y demo funcional.</li>
+            </ul>
+            <div class="about__badge">
+              <span class="dot"></span>
+              Respuesta en menos de 24 h
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="servicios">
+      <div class="container">
+        <div class="section__head">
+          <p class="eyebrow" data-reveal>Servicios</p>
+          <h2 data-reveal>Soluciones de IA de punta a punta</h2>
+          <p data-reveal>Desde la arquitectura hasta el despliegue y el soporte. Elige el servicio o combinémoslos en un solo sistema.</p>
+        </div>
+
+        <div class="services__grid">
+          <article class="service" data-reveal>
+            <div class="service__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.3 7.6L3 21l1.9-5.7A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8 12h.01M12 12h.01M16 12h.01"/></svg>
+            </div>
+            <h3>Agentes RAG multicanal</h3>
+            <p>Asistentes que responden con tu conocimiento en WhatsApp, web, Telegram y correo. Con memoria, citas y control de acceso.</p>
+          </article>
+
+          <article class="service" data-reveal>
+            <div class="service__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg>
+            </div>
+            <h3>Procesamiento de documentos</h3>
+            <p>OCR, extracción de datos, clasificación y validación de facturas, contratos y formularios. Flujos auditables con revisión humana.</p>
+          </article>
+
+          <article class="service" data-reveal>
+            <div class="service__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5v10l-9 5-9-5V7Z"/><path d="m3 7 9 5 9-5M12 12v10"/></svg>
+            </div>
+            <h3>Gemelos digitales IoT</h3>
+            <p>Telemetría en tiempo real, visualización 3D y alertas predictivas. Conecta sensores, PLCs y equipos mediante MQTT.</p>
+          </article>
+
+          <article class="service" data-reveal>
+            <div class="service__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+            </div>
+            <h3>Visión por computadora</h3>
+            <p>Detección de objetos, conteo, control de calidad y seguimiento en video. Modelos optimizados para correr en el borde.</p>
+          </article>
+
+          <article class="service" data-reveal>
+            <div class="service__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7Z"/></svg>
+            </div>
+            <h3>Automatización de procesos</h3>
+            <p>Integraciones entre CRM, ERP y herramientas internas. Elimina tareas repetitivas con flujos monitoreados.</p>
+          </article>
+
+          <article class="service" data-reveal>
+            <div class="service__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15v-4M12 15V7M17 15v-7"/></svg>
+            </div>
+            <h3>Dashboards y APIs</h3>
+            <p>Paneles para monitorear cada flujo y APIs documentadas para que tus sistemas consuman los resultados.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="proyectos">
+      <div class="container">
+        <div class="section__head">
+          <p class="eyebrow" data-reveal>Proyectos</p>
+          <h2 data-reveal>Proyectos reales, publicados y funcionando</h2>
+          <p data-reveal>Proyectos web y de escritorio en producción, con frontend, backend y base de datos. Haz clic en la portada de cada uno para abrirlo.</p>
+        </div>
+
+        <div class="projects__list">
+          <article class="project glass" data-reveal>
+            <div class="project__inner" data-tilt>
+              <a class="project__visual project__visual--v5" href="https://chromaauto.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Abrir ChromaAuto">
+                <img class="project__shot" src="https://image.thum.io/get/width/1200/crop/900/https://chromaauto.vercel.app/" alt="Captura del sitio ChromaAuto" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.classList.add('is-hidden')">
+                <span class="project__index" aria-hidden="true">01</span>
+                <span class="project__orb" aria-hidden="true"></span>
+                <span class="project__open">Abrir sitio <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3h7v7"/><path d="M21 3 10 14"/><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/></svg></span>
+              </a>
+              <div class="project__body">
+                <p class="project__label">Estudio automotriz · Full-stack</p>
+                <h3>ChromaAuto</h3>
+                <p>Sitio completo para un estudio de latonería y pintura: cotizador con precios por m², rastreo de órdenes en tiempo real, sedes y agenda. Backend con base de datos para gestionar cotizaciones y el seguimiento de cada vehículo.</p>
+                <p class="project__metric"><span class="dot" aria-hidden="true"></span> Sitio en vivo</p>
+                <ul class="tags">
+                  <li class="tag">Next.js</li>
+                  <li class="tag">React</li>
+                  <li class="tag">TypeScript</li>
+                  <li class="tag">Backend</li>
+                  <li class="tag">Base de datos</li>
+                  <li class="tag">Vercel</li>
+                </ul>
+                <a class="link-arrow" href="https://chromaauto.vercel.app/" target="_blank" rel="noopener noreferrer">Ver proyecto <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project glass" data-reveal>
+            <div class="project__inner" data-tilt>
+              <a class="project__visual project__visual--v3" href="https://kybera.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Abrir KYBERA">
+                <img class="project__shot" src="https://image.thum.io/get/width/1200/crop/900/https://kybera.vercel.app/" alt="Captura del sitio KYBERA" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.classList.add('is-hidden')">
+                <span class="project__index" aria-hidden="true">02</span>
+                <span class="project__orb" aria-hidden="true"></span>
+                <span class="project__open">Abrir sitio <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3h7v7"/><path d="M21 3 10 14"/><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/></svg></span>
+              </a>
+              <div class="project__body">
+                <p class="project__label">Landing · 3D · Full-stack</p>
+                <h3>KYBERA</h3>
+                <p>Landing de marca de sables de luz con configurador 3D interactivo, tracker de pedidos y formulario de contacto. Backend y base de datos para registrar pedidos y seguir su estado.</p>
+                <p class="project__metric"><span class="dot" aria-hidden="true"></span> Sitio en vivo</p>
+                <ul class="tags">
+                  <li class="tag">Three.js</li>
+                  <li class="tag">JavaScript</li>
+                  <li class="tag">Backend</li>
+                  <li class="tag">Base de datos</li>
+                  <li class="tag">Vercel</li>
+                </ul>
+                <a class="link-arrow" href="https://kybera.vercel.app/" target="_blank" rel="noopener noreferrer">Ver proyecto <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project glass" data-reveal>
+            <div class="project__inner" data-tilt>
+              <a class="project__visual project__visual--v2" href="https://macarapana-ice.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Abrir Macarapana Ice">
+                <img class="project__shot" src="https://image.thum.io/get/width/1200/crop/900/https://macarapana-ice.vercel.app/" alt="Captura del sitio Macarapana Ice" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.classList.add('is-hidden')">
+                <span class="project__index" aria-hidden="true">03</span>
+                <span class="project__orb" aria-hidden="true"></span>
+                <span class="project__open">Abrir sitio <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3h7v7"/><path d="M21 3 10 14"/><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/></svg></span>
+              </a>
+              <div class="project__body">
+                <p class="project__label">Catálogo · Cotizador · Full-stack</p>
+                <h3>Macarapana Ice</h3>
+                <p>Heladería de Maracaibo con catálogo de sabores interactivo, armado de paquetes, carrito y cotizaciones. Backend y base de datos para registrar pedidos y atender solicitudes.</p>
+                <p class="project__metric"><span class="dot" aria-hidden="true"></span> Sitio en vivo</p>
+                <ul class="tags">
+                  <li class="tag">HTML</li>
+                  <li class="tag">CSS</li>
+                  <li class="tag">JavaScript</li>
+                  <li class="tag">Backend</li>
+                  <li class="tag">Base de datos</li>
+                  <li class="tag">Vercel</li>
+                </ul>
+                <a class="link-arrow" href="https://macarapana-ice.vercel.app/" target="_blank" rel="noopener noreferrer">Ver proyecto <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project glass" data-reveal>
+            <div class="project__inner" data-tilt>
+              <a class="project__visual project__visual--v1" href="https://ovejo-parfum.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Abrir Ovejo Parfum">
+                <img class="project__shot" src="https://image.thum.io/get/width/1200/crop/900/https://ovejo-parfum.vercel.app/" alt="Captura del sitio Ovejo Parfum" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.classList.add('is-hidden')">
+                <span class="project__index" aria-hidden="true">04</span>
+                <span class="project__orb" aria-hidden="true"></span>
+                <span class="project__open">Abrir sitio <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3h7v7"/><path d="M21 3 10 14"/><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/></svg></span>
+              </a>
+              <div class="project__body">
+                <p class="project__label">E-commerce · Perfumería · Full-stack</p>
+                <h3>Ovejo Parfum</h3>
+                <p>Tienda online de perfumes árabes, de nicho y de diseñador: catálogo, carrito, checkout, favoritos y newsletter. Backend con base de datos para productos, pedidos y clientes.</p>
+                <p class="project__metric"><span class="dot" aria-hidden="true"></span> Sitio en vivo</p>
+                <ul class="tags">
+                  <li class="tag">HTML</li>
+                  <li class="tag">CSS</li>
+                  <li class="tag">JavaScript</li>
+                  <li class="tag">Backend</li>
+                  <li class="tag">Base de datos</li>
+                  <li class="tag">Vercel</li>
+                </ul>
+                <a class="link-arrow" href="https://ovejo-parfum.vercel.app/" target="_blank" rel="noopener noreferrer">Ver proyecto <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project glass" data-reveal>
+            <div class="project__inner" data-tilt>
+              <a class="project__visual project__visual--v4" href="https://stella-five-phi.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Abrir Wishlist para bebés, bodas y eventos">
+                <img class="project__shot" src="https://image.thum.io/get/width/1200/crop/900/https://stella-five-phi.vercel.app/" alt="Captura del sitio Wishlist para bebés, bodas y eventos" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.classList.add('is-hidden')">
+                <span class="project__index" aria-hidden="true">05</span>
+                <span class="project__orb" aria-hidden="true"></span>
+                <span class="project__open">Abrir sitio <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3h7v7"/><path d="M21 3 10 14"/><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/></svg></span>
+              </a>
+              <div class="project__body">
+                <p class="project__label">Wishlist · Eventos</p>
+                <h3>Wishlist — Bebés, Bodas y Eventos</h3>
+                <p>Lista de deseos reutilizable para bebés, bodas, cumpleaños o cualquier evento: enlaces a cada producto, música ambiente y una página para compartir. Backend y base de datos para guardar listas y favoritos.</p>
+                <p class="project__metric"><span class="dot" aria-hidden="true"></span> Sitio en vivo</p>
+                <ul class="tags">
+                  <li class="tag">HTML</li>
+                  <li class="tag">CSS</li>
+                  <li class="tag">JavaScript</li>
+                  <li class="tag">Backend</li>
+                  <li class="tag">Base de datos</li>
+                  <li class="tag">Vercel</li>
+                </ul>
+                <a class="link-arrow" href="https://stella-five-phi.vercel.app/" target="_blank" rel="noopener noreferrer">Ver proyecto <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project glass" data-reveal>
+            <div class="project__inner" data-tilt>
+              <a class="project__visual project__visual--v6" href="https://github.com/llsamueldrc/reloj-autoclicker/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer" aria-label="Abrir RELOJ AutoClicker en GitHub">
+                <img class="project__shot" src="https://opengraph.githubassets.com/1/llsamueldrc/reloj-autoclicker" alt="Portada del release RELOJ AutoClicker" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.classList.add('is-hidden')">
+                <span class="project__index" aria-hidden="true">06</span>
+                <span class="project__orb" aria-hidden="true"></span>
+                <span class="project__open">Ver release <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3h7v7"/><path d="M21 3 10 14"/><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/></svg></span>
+              </a>
+              <div class="project__body">
+                <p class="project__label">App de escritorio · Release</p>
+                <h3>RELOJ AutoClicker</h3>
+                <p>Utilidad portátil para Windows que mueve el cursor dentro de un recuadro y se detiene con doble Tab, con tira flotante de hora en formato 12 h. Distribuida como instalador y versión portable con releases versionados en GitHub.</p>
+                <p class="project__metric"><span class="dot" aria-hidden="true"></span> v1.0.0 · Release</p>
+                <ul class="tags">
+                  <li class="tag">Python</li>
+                  <li class="tag">Windows</li>
+                  <li class="tag">Instalador</li>
+                  <li class="tag">GitHub Releases</li>
+                  <li class="tag">MIT</li>
+                </ul>
+                <a class="link-arrow" href="https://github.com/llsamueldrc/reloj-autoclicker/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer">Ver release <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="stack">
+      <div class="container">
+        <div class="section__head">
+          <p class="eyebrow" data-reveal>Stack</p>
+          <h2 data-reveal>Tecnologías que uso a diario</h2>
+          <p data-reveal>Elijo la herramienta adecuada para cada problema, no la más de moda.</p>
+        </div>
+
+        <div class="stack__grid">
+          <div class="stack__card" data-reveal>
+            <h3>IA &amp; Datos</h3>
+            <ul class="chips">
+              <li class="chip">Python</li>
+              <li class="chip">PyTorch</li>
+              <li class="chip">LangChain</li>
+              <li class="chip">OpenAI</li>
+              <li class="chip">Qdrant</li>
+              <li class="chip">Pandas</li>
+            </ul>
+          </div>
+          <div class="stack__card" data-reveal>
+            <h3>Backend</h3>
+            <ul class="chips">
+              <li class="chip">FastAPI</li>
+              <li class="chip">Node.js</li>
+              <li class="chip">PostgreSQL</li>
+              <li class="chip">Redis</li>
+              <li class="chip">Celery</li>
+              <li class="chip">WebSockets</li>
+            </ul>
+          </div>
+          <div class="stack__card" data-reveal>
+            <h3>Frontend &amp; 3D</h3>
+            <ul class="chips">
+              <li class="chip">HTML / CSS</li>
+              <li class="chip">JavaScript</li>
+              <li class="chip">Three.js</li>
+              <li class="chip">GSAP</li>
+              <li class="chip">React</li>
+              <li class="chip">Tailwind</li>
+            </ul>
+          </div>
+          <div class="stack__card" data-reveal>
+            <h3>Infraestructura</h3>
+            <ul class="chips">
+              <li class="chip">Docker</li>
+              <li class="chip">AWS</li>
+              <li class="chip">Render</li>
+              <li class="chip">MQTT</li>
+              <li class="chip">GitHub Actions</li>
+              <li class="chip">Linux</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="proceso">
+      <div class="container">
+        <div class="section__head">
+          <p class="eyebrow" data-reveal>Proceso</p>
+          <h2 data-reveal>De la idea a producción en 4 pasos</h2>
+          <p data-reveal>Sin sorpresas: alcance, tiempos y presupuesto claros desde el primer día.</p>
+        </div>
+
+        <ol class="process__grid">
+          <li class="step" data-reveal>
+            <span class="step__num">01</span>
+            <h3>Diagnóstico</h3>
+            <p>Entiendo el problema, los datos disponibles y el objetivo medible del proyecto.</p>
+          </li>
+          <li class="step" data-reveal>
+            <span class="step__num">02</span>
+            <h3>Propuesta</h3>
+            <p>Arquitectura, alcance, entregables, tiempos y presupuesto en un documento claro.</p>
+          </li>
+          <li class="step" data-reveal>
+            <span class="step__num">03</span>
+            <h3>Desarrollo</h3>
+            <p>Sprints semanales con demo funcional y ajustes sobre resultados reales.</p>
+          </li>
+          <li class="step" data-reveal>
+            <span class="step__num">04</span>
+            <h3>Entrega y soporte</h3>
+            <p>Despliegue, documentación, capacitación y acompañamiento post-lanzamiento.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" id="testimonios">
+      <div class="container">
+        <div class="section__head">
+          <p class="eyebrow" data-reveal>Testimonios</p>
+          <h2 data-reveal>Lo que dicen quienes ya lo usan</h2>
+        </div>
+
+        <div class="quotes__grid">
+          <figure class="quote glass" data-reveal>
+            <blockquote>
+              Pasamos de revisar cientos de documentos al día a un flujo automático con revisión puntual. El ahorro fue inmediato.
+            </blockquote>
+            <figcaption>Jefa de Operaciones · Sector seguros</figcaption>
+          </figure>
+          <figure class="quote glass" data-reveal>
+            <blockquote>
+              El agente responde en WhatsApp, web y correo con el mismo contexto. Nuestro equipo recuperó horas cada semana.
+            </blockquote>
+            <figcaption>Fundador · E-commerce</figcaption>
+          </figure>
+          <figure class="quote glass" data-reveal>
+            <blockquote>
+              El gemelo digital nos deja ver la planta en tiempo real y detectar fallos antes de que detengan la línea.
+            </blockquote>
+            <figcaption>Gerente de Planta · Manufactura</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contacto">
+      <div class="container">
+        <div class="contact__grid">
+          <div class="contact__info">
+            <p class="eyebrow" data-reveal>Contacto</p>
+            <h2 data-reveal>Cuéntame qué necesitas automatizar</h2>
+            <p data-reveal>Describe el proceso, el volumen y el resultado que buscas. Te responderé con una propuesta inicial y los siguientes pasos.</p>
+
+            <ul class="contact__list" data-reveal>
+              <li>
+                <span class="contact__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>
+                </span>
+                <a href="mailto:hola@tudominio.com">hola@tudominio.com</a>
+              </li>
+              <li>
+                <span class="contact__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                </span>
+                <span>Remoto · Trabajo global</span>
+              </li>
+              <li>
+                <span class="contact__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                </span>
+                <span>Respuesta en menos de 24 h</span>
+              </li>
+            </ul>
+
+            <div class="contact__social" data-reveal>
+              <a href="https://github.com/" target="_blank" rel="noopener noreferrer">GitHub</a>
+              <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+              <a href="https://wa.me/" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            </div>
+          </div>
+
+          <form class="contact__form glass" id="quote-form" data-reveal novalidate>
+            <div class="field">
+              <label for="nombre">Nombre</label>
+              <input id="nombre" name="nombre" type="text" autocomplete="name" required placeholder="Tu nombre">
+            </div>
+            <div class="field">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" autocomplete="email" required placeholder="tu@empresa.com">
+            </div>
+            <div class="field">
+              <label for="tipo">Tipo de proyecto</label>
+              <select id="tipo" name="tipo" required>
+                <option value="" disabled selected>Selecciona una opción</option>
+                <option>Agente RAG multicanal</option>
+                <option>Procesamiento de documentos</option>
+                <option>Gemelo digital IoT</option>
+                <option>Visión por computadora</option>
+                <option>Automatización de procesos</option>
+                <option>Otro</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="presupuesto">Presupuesto estimado</label>
+              <select id="presupuesto" name="presupuesto" required>
+                <option value="" disabled selected>Selecciona un rango</option>
+                <option>Menos de USD 1.000</option>
+                <option>USD 1.000 – 3.000</option>
+                <option>USD 3.000 – 8.000</option>
+                <option>Más de USD 8.000</option>
+              </select>
+            </div>
+            <div class="field field--full">
+              <label for="mensaje">Mensaje</label>
+              <textarea id="mensaje" name="mensaje" rows="5" required placeholder="¿Qué proceso quieres automatizar? ¿Qué volumen manejas hoy?"></textarea>
+            </div>
+
+            <div class="form__actions field--full">
+              <button class="btn btn--primary" type="submit">Enviar solicitud</button>
+              <p class="form__note">Se abrirá tu cliente de correo con los datos listos para enviar.</p>
+            </div>
+            <p class="form__status" id="form-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <a class="nav__logo" href="#inicio">beli<span>.dev</span></a>
+        <p>IA aplicada, automatización y sistemas conectados.</p>
+      </div>
+      <nav class="footer__nav" aria-label="Enlaces del pie">
+        <a href="#sobre-mi">Sobre mí</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#proyectos">Proyectos</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+    </div>
+    <div class="container footer__bottom">
+      <p>© <span data-year>2026</span> Beli. Todos los derechos reservados.</p>
+      <p>Hecho con Three.js, GSAP y Lenis.</p>
+    </div>
+  </footer>
+
+  <a class="wa" href="https://wa.me/" target="_blank" rel="noopener noreferrer" aria-label="Escríbeme por WhatsApp">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.3 7.6L3 21l1.9-5.7A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8.5 9.5c0 3 2.5 5.5 5.5 5.5"/></svg>
+  </a>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="js/main.js" defer></script>
+  <script type="module" src="js/scene.js"></script>
+</body>
+</html>
