@@ -1298,6 +1298,14 @@ section[id] {
   display: block;
 }
 
+.form__status.is-success {
+  color: #6ee7a0;
+}
+
+.form__status.is-error {
+  color: #fca5a5;
+}
+
 .footer {
   border-top: 1px solid var(--line);
   padding-top: 3rem;

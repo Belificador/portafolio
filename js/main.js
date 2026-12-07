@@ -254,7 +254,7 @@
   const form = document.getElementById('quote-form');
 
   if (form) {
-    form.addEventListener('submit', (event) => {
+    form.addEventListener('submit', async (event) => {
       event.preventDefault();
 
       if (!form.checkValidity()) {
@@ -263,24 +263,51 @@
       }
 
       const data = new FormData(form);
-      const nombre = String(data.get('nombre') || '').trim();
-      const email = String(data.get('email') || '').trim();
-      const tipo = String(data.get('tipo') || '').trim();
-      const presupuesto = String(data.get('presupuesto') || '').trim();
-      const mensaje = String(data.get('mensaje') || '').trim();
-
-      const subject = encodeURIComponent(`Cotización: ${tipo} — ${nombre}`);
-      const body = encodeURIComponent(
-        `Nombre: ${nombre}\nEmail: ${email}\nTipo de proyecto: ${tipo}\nPresupuesto: ${presupuesto}\n\n${mensaje}`
-      );
+      const payload = {
+        nombre: String(data.get('nombre') || '').trim(),
+        email: String(data.get('email') || '').trim(),
+        tipo: String(data.get('tipo') || '').trim(),
+        presupuesto: String(data.get('presupuesto') || '').trim(),
+        mensaje: String(data.get('mensaje') || '').trim(),
+      };
 
       const status = document.getElementById('form-status');
-      if (status) {
-        status.textContent = 'Abriendo tu cliente de correo con la solicitud lista…';
-        status.classList.add('is-visible');
-      }
+      const submit = form.querySelector('button[type="submit"]');
+      const originalLabel = submit ? submit.textContent : '';
 
-      window.location.href = `mailto:hola@tudominio.com?subject=${subject}&body=${body}`;
+      const setStatus = (text, type) => {
+        if (!status) return;
+        status.textContent = text;
+        status.classList.add('is-visible');
+        status.classList.toggle('is-error', type === 'error');
+        status.classList.toggle('is-success', type === 'success');
+      };
+
+      if (submit) {
+        submit.disabled = true;
+        submit.textContent = 'Enviando…';
+      }
+      setStatus('Enviando tu solicitud…');
+
+      try {
+        const response = await fetch('/api/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+
+        form.reset();
+        setStatus('¡Gracias! Tu solicitud fue registrada. Te responderé en menos de 24 h.', 'success');
+      } catch (error) {
+        setStatus('No se pudo enviar la solicitud. Intenta de nuevo en un momento.', 'error');
+      } finally {
+        if (submit) {
+          submit.disabled = false;
+          submit.textContent = originalLabel;
+        }
+      }
     });
   }
 })();
