@@ -486,10 +486,14 @@
       modalPanel.addEventListener(
         'wheel',
         (event) => {
-          if (event.target.closest && event.target.closest('.project-modal__body')) return;
+          if (event.ctrlKey) return;
 
-          modalBody.scrollTop += event.deltaY;
+          const unit =
+            event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? modalBody.clientHeight : 1;
+
+          modalBody.scrollTop += event.deltaY * unit;
           event.preventDefault();
+          event.stopPropagation();
         },
         { passive: false }
       );
