@@ -403,6 +403,12 @@
     const site = document.getElementById('project-modal-site');
     if (site) site.href = data.site || '#';
 
+    const mediaLink = document.getElementById('project-modal-media');
+    if (mediaLink) {
+      mediaLink.href = data.site || '#';
+      mediaLink.setAttribute('aria-label', `Visitar el sitio de ${data.name}`);
+    }
+
     const image = document.getElementById('project-modal-image');
     if (image) {
       image.style.display = '';
@@ -472,6 +478,22 @@
       event.preventDefault();
       closeProject();
     });
+
+    const modalPanel = projectModal.querySelector('.project-modal__panel');
+    const modalBody = projectModal.querySelector('.project-modal__body');
+
+    if (modalPanel && modalBody) {
+      modalPanel.addEventListener(
+        'wheel',
+        (event) => {
+          if (event.target.closest && event.target.closest('.project-modal__body')) return;
+
+          modalBody.scrollTop += event.deltaY;
+          event.preventDefault();
+        },
+        { passive: false }
+      );
+    }
 
     projectModal.addEventListener('close', () => {
       document.body.classList.remove('modal-open');
