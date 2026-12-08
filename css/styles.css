@@ -812,6 +812,10 @@ section[id] {
   background: linear-gradient(135deg, #0f2f3a, #231a4d);
 }
 
+.project__visual--v7 {
+  background: linear-gradient(135deg, #7a4a07, #0f3d2e);
+}
+
 .project__shot {
   position: absolute;
   inset: 0;
@@ -886,6 +890,10 @@ section[id] {
 
 .project__visual--v6 .project__orb {
   background: radial-gradient(circle at 35% 30%, rgba(34, 211, 238, 0.8), rgba(99, 102, 241, 0.4) 50%, transparent 72%);
+}
+
+.project__visual--v7 .project__orb {
+  background: radial-gradient(circle at 35% 30%, rgba(251, 191, 36, 0.85), rgba(34, 197, 94, 0.4) 50%, transparent 72%);
 }
 
 @keyframes orbFloat {
