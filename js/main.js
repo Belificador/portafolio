@@ -299,7 +299,7 @@
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
 
         form.reset();
-        setStatus('¡Gracias! Tu solicitud fue registrada. Te responderé en menos de 24 h.', 'success');
+        setStatus('¡Gracias! Tu solicitud fue registrada. Te responderemos en menos de 24 h.', 'success');
       } catch (error) {
         setStatus('No se pudo enviar la solicitud. Intenta de nuevo en un momento.', 'error');
       } finally {
@@ -309,5 +309,197 @@
         }
       }
     });
+  }
+
+  const projectModal = document.getElementById('project-modal');
+  const projectCatalog = window.SBCORE_PROJECTS || {};
+  const baseTitle = document.title;
+  let modalTrigger = null;
+  let modalPreviousHash = '';
+
+  const setText = (id, value) => {
+    const element = document.getElementById(id);
+    if (element) element.textContent = value || '';
+  };
+
+  const setList = (id, items, itemClass) => {
+    const list = document.getElementById(id);
+    if (!list) return;
+
+    const nodes = (items || []).map((item) => {
+      const li = document.createElement('li');
+      li.textContent = item;
+      if (itemClass) li.className = itemClass;
+      return li;
+    });
+
+    list.replaceChildren(...nodes);
+  };
+
+  const setModalMeta = (data) => {
+    const meta = document.getElementById('project-modal-meta');
+    if (!meta) return;
+
+    const rows = [
+      ['Industria', data.industry],
+      ['Tipo', data.type],
+      ['Servicios', data.services],
+    ];
+
+    const nodes = rows
+      .filter(([, value]) => value)
+      .map(([label, value]) => {
+        const row = document.createElement('div');
+        const term = document.createElement('dt');
+        const description = document.createElement('dd');
+
+        term.textContent = label;
+        description.textContent = value;
+        row.append(term, description);
+        return row;
+      });
+
+    meta.replaceChildren(...nodes);
+  };
+
+  const setModalVisual = (visual) => {
+    const media = document.getElementById('project-modal-media');
+    if (!media) return;
+
+    for (let index = 1; index <= 7; index += 1) {
+      media.classList.remove(`project__visual--v${index}`);
+    }
+    if (visual) media.classList.add(`project__visual--${visual}`);
+  };
+
+  const slugFromHash = () => {
+    const match = window.location.hash.match(/^#caso-([a-z0-9-]+)$/i);
+    return match ? match[1] : '';
+  };
+
+  const openProject = (slug, options = {}) => {
+    const { updateHash = true, trigger = null } = options;
+    const data = projectCatalog[slug];
+
+    if (!projectModal || !data || typeof projectModal.showModal !== 'function') return;
+
+    const wasOpen = projectModal.open;
+
+    if (!wasOpen) {
+      modalTrigger = trigger || document.activeElement;
+      modalPreviousHash = window.location.hash.startsWith('#caso-') ? '' : window.location.hash;
+    }
+
+    setText('project-modal-label', data.label);
+    setText('project-modal-title', data.name);
+    setText('project-modal-summary', data.summary);
+    setText('project-modal-challenge', data.challenge);
+    setModalMeta(data);
+    setModalVisual(data.visual);
+    setList('project-modal-solution', data.solution);
+    setList('project-modal-results', data.results);
+    setList('project-modal-tags', data.tech, 'tag');
+
+    const site = document.getElementById('project-modal-site');
+    if (site) site.href = data.site || '#';
+
+    const image = document.getElementById('project-modal-image');
+    if (image) {
+      image.style.display = '';
+      image.src = data.shot || '';
+      image.alt = `Captura del sitio ${data.name}`;
+      image.onerror = () => {
+        image.style.display = 'none';
+      };
+    }
+
+    document.title = `${data.name} · S&B.CORE`;
+
+    if (updateHash) {
+      const nextHash = `#caso-${slug}`;
+      if (window.location.hash !== nextHash) {
+        window.history.pushState({ project: slug }, '', nextHash);
+      }
+    }
+
+    if (!wasOpen) {
+      projectModal.showModal();
+      document.body.classList.add('modal-open');
+      if (lenis) lenis.stop();
+
+      const closeButton = projectModal.querySelector('.project-modal__close');
+      if (closeButton) closeButton.focus({ preventScroll: true });
+    }
+  };
+
+  const closeProject = (options = {}) => {
+    const { updateHash = true } = options;
+    if (!projectModal || !projectModal.open) return;
+
+    const restoreHash = modalPreviousHash;
+    projectModal.close();
+
+    if (updateHash) {
+      const nextUrl = window.location.pathname + window.location.search + restoreHash;
+      window.history.replaceState(null, '', nextUrl);
+    }
+  };
+
+  if (projectModal) {
+    document.querySelectorAll('[data-project]').forEach((link) => {
+      link.addEventListener('click', (event) => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) {
+          return;
+        }
+
+        const slug = link.dataset.project;
+        if (!projectCatalog[slug] || typeof projectModal.showModal !== 'function') return;
+
+        event.preventDefault();
+        openProject(slug, { trigger: link });
+      });
+    });
+
+    projectModal.querySelectorAll('[data-modal-close]').forEach((button) => {
+      button.addEventListener('click', () => closeProject());
+    });
+
+    projectModal.addEventListener('click', (event) => {
+      if (event.target === projectModal) closeProject();
+    });
+
+    projectModal.addEventListener('cancel', (event) => {
+      event.preventDefault();
+      closeProject();
+    });
+
+    projectModal.addEventListener('close', () => {
+      document.body.classList.remove('modal-open');
+      if (lenis) lenis.start();
+      document.title = baseTitle;
+
+      const trigger = modalTrigger;
+      modalTrigger = null;
+      modalPreviousHash = '';
+
+      if (trigger && typeof trigger.focus === 'function') {
+        trigger.focus({ preventScroll: true });
+      }
+    });
+
+    window.addEventListener('popstate', () => {
+      const slug = slugFromHash();
+
+      if (slug && projectCatalog[slug]) {
+        openProject(slug, { updateHash: false });
+      } else if (projectModal.open) {
+        closeProject({ updateHash: false });
+      }
+    });
+
+    const initialSlug = slugFromHash();
+    if (initialSlug && projectCatalog[initialSlug]) {
+      openProject(initialSlug, { updateHash: false });
+    }
   }
 })();

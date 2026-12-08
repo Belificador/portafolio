@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Portafolio personal: proyectos web y de escritorio, UI espacial con Three.js, GSAP y Lenis.",
+  "description": "Portafolio del equipo: proyectos web y de escritorio, UI espacial con Three.js, GSAP y Lenis.",
   "scripts": {
     "db:setup": "psql \"$DATABASE_URL\" -f db/schema.sql"
   },
